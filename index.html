@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жұман Мейіржан — Software Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #111827;
+      --bg: #F4F6FC;
+      --white: #FFFFFF;
+      --primary: #2563EB;
+      --primary-hover: #1d4ed8;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --gray: #6B7280;
+      --border: #E5E7EB;
+      --shadow: 0 14px 34px rgba(17, 24, 39, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.06rem;
+    }
+
+    .brand-dot {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--white); }
+
+    .btn {
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-warning { background: var(--warning); color: var(--navy); }
+    .btn-success { background: var(--success); color: var(--white); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.12); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e293b 58%, var(--primary) 150%);
+      color: var(--white);
+      padding: 76px 20px 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+      top: -120px; right: -100px;
+      animation: floatBlob 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-28px, 28px); }
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .b-amber { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-blue { background: rgba(37, 99, 235, 0.12); color: var(--primary); }
+    .b-green { background: rgba(16, 185, 129, 0.14); color: #047857; }
+    .b-red { background: rgba(239, 68, 68, 0.14); color: #b91c1c; }
+
+    .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 800; line-height: 1.1; margin: 14px 0 10px; }
+    .hero-sub { color: #93c5fd; font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; }
+    .hero p { color: #dbeafe; max-width: 590px; font-size: 1.03rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .avatar-box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .avatar-circle {
+      width: 224px; height: 224px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--warning), var(--primary), var(--success));
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease;
+    }
+    .avatar-circle:hover { transform: scale(1.04) rotate(2deg); }
+    .avatar-circle img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #1f2937;
+    }
+
+    .photo-tabs { display: flex; gap: 8px; }
+    .photo-tab {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .photo-tab.active { background: var(--warning); color: var(--navy); border-color: var(--warning); }
+
+    /* Секции */
+    section { padding: 72px 20px; scroll-margin-top: 66px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-head span { color: var(--primary); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; }
+    .sec-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.35rem); font-weight: 800; margin: 6px 0 8px; }
+    .sec-head p { color: var(--gray); max-width: 640px; margin: 0 auto; }
+
+    .surface { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(37, 99, 235, 0.35); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .info-box small { display: block; color: var(--gray); font-size: 0.78rem; }
+    .info-box strong { font-size: 0.95rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .bullets { padding-left: 18px; color: var(--gray); font-size: 0.94rem; }
+    .bullets li { margin-bottom: 6px; }
+
+    .filter-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--gray);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); color: var(--white); }
+
+    .project-card.hidden { display: none; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .project-card h3 { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; }
+    .project-card p { color: var(--gray); font-size: 0.92rem; margin-bottom: 12px; }
+
+    .lang-row { margin-bottom: 14px; }
+    .lang-top { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 6px; }
+    .track { height: 9px; background: #E5E7EB; border-radius: 999px; overflow: hidden; }
+    .track > i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width 1s ease; }
+
+    .check-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--bg);
+      margin-bottom: 8px; font-size: 0.92rem; cursor: pointer;
+    }
+    .check-row input { accent-color: var(--primary); width: 16px; height: 16px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery img { width: 100%; height: 225px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); transition: transform 0.25s; }
+    .gallery img:hover { transform: scale(1.03); }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+      color: var(--white);
+      border-radius: 26px;
+      padding: 54px 28px;
+      text-align: center;
+      box-shadow: 0 22px 44px rgba(17, 24, 39, 0.2);
+    }
+
+    footer { background: var(--navy); color: #9ca3af; text-align: center; padding: 26px 20px; font-size: 0.9rem; }
+    footer strong { color: var(--white); }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      nav { display: none; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#about" class="brand">
+        <span class="brand-dot">ЖМ</span>
+        <span>Жұман Мейіржан</span>
+      </a>
+      <nav>
+        <a href="#about">О себе</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#experience">Опыт и цели</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary" style="padding:9px 16px; font-size:0.88rem;">Контакты</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="reveal visible">
+        <span class="badge b-amber">MITU · 3 курс · GPA 3.27 / 4.0</span>
+        <h1>Жұман Мейіржан</h1>
+        <div class="hero-sub">Software Engineering Student · Aspiring Software Engineer · Web Developer</div>
+        <p>
+          Web · Backend · Digital Products — создание веб-приложений, маркетплейсов и комплексных информационных систем.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-warning">Смотреть проекты</a>
+          <a href="#contact" class="btn btn-ghost">Связаться</a>
+        </div>
+      </div>
+
+      <div class="avatar-box reveal visible">
+        <div class="avatar-circle">
+          <img id="heroImg" src="WhatsApp Image 2026-12-18 at 12.30.33 (1).jpeg" alt="Жұман Мейіржан" />
+        </div>
+        <div class="photo-tabs">
+          <button class="photo-tab active" onclick="setPhoto(0, this)">Фото 1</button>
+          <button class="photo-tab" onclick="setPhoto(1, this)">Фото 2</button>
+          <button class="photo-tab" onclick="setPhoto(2, this)">Фото 3</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. О себе + Образование -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span>About Me</span>
+        <h2>О себе</h2>
+        <p>International Engineering-Technological University (MITU), 2024–2028 (планируемый выпуск)</p>
+      </div>
+
+      <div class="card reveal">
+        <p style="margin-bottom:12px;">
+          Я студент 3 курса специальности «Программная инженерия» Международного инженерно-технологического университета (MITU), Казахстан.
+        </p>
+        <p style="margin-bottom:12px;">
+          Интересуюсь разработкой программного обеспечения, веб-приложений и современных цифровых продуктов. Моя главная цель — не просто писать код, а создавать полноценные решения, которые помогают людям и бизнесу.
+        </p>
+        <p style="margin-bottom:12px;">
+          Работаю с HTML, CSS, JavaScript, Python, Flask, Java, C++ и технологиями баз данных. В процессе обучения разрабатываю собственные проекты, включая системы управления, электронную коммерцию, складские и логистические платформы.
+        </p>
+        <p style="margin-bottom:12px;">
+          За время обучения участвовал в общественной и студенческой деятельности, занимал организационные должности и получил награду <strong>«Лучший студент»</strong>. Постоянно развиваю технические навыки, изучаю новые технологии и совершенствую свои проекты.
+        </p>
+        <p style="color:var(--primary); font-weight:700;">
+          Моя цель — стать профессиональным Software Engineer, создавать масштабируемые IT-продукты и развивать карьеру в международной технологической индустрии.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box"><small>Имя</small><strong>Жұман Мейіржан</strong></div>
+          <div class="info-box"><small>Страна</small><strong>Казахстан</strong></div>
+          <div class="info-box"><small>Родной город</small><strong>Тараз</strong></div>
+          <div class="info-box"><small>Город обучения</small><strong>Алматы</strong></div>
+          <div class="info-box"><small>Университет</small><strong>MITU (МИТУ)</strong></div>
+          <div class="info-box"><small>Специальность</small><strong>Программная инженерия</strong></div>
+          <div class="info-box"><small>Курс / GPA</small><strong>3 курс · 3.27 / 4.0</strong></div>
+          <div class="info-box"><small>Выпуск</small><strong>2028 год</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Навыки -->
+  <section class="surface" id="skills">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span>Tech Stack</span>
+        <h2>Навыки</h2>
+        <p>Список технологий и инструментов (для финального портфолио можно отдельно указать уровень владения каждой)</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card reveal">
+          <span class="badge b-blue">Frontend &amp; UI/UX</span>
+          <div class="chips">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">UI/UX</span>
+            
+          </div>
+        </div>
+        <div class="card reveal">
+          <span class="badge b-green">Backend &amp; Языки</span>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Flask</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">Java</span>
+            <span class="chip">C++</span>
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Проекты -->
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span>Portfolio</span>
+        <h2>Проекты</h2>
+        <p>Около 20–30 проектов в веб-разработке (часть реализована, часть в разработке или экспериментальная)</p>
+      </div>
+
+      <div class="filter-row reveal">
+        <button class="filter-btn active" onclick="filterProj('all', this)">Все</button>
+        <button class="filter-btn" onclick="filterProj('commerce', this)">E-Commerce</button>
+        <button class="filter-btn" onclick="filterProj('systems', this)">WMS / CRM</button>
+        <button class="filter-btn" onclick="filterProj('edu', this)">Education</button>
+      </div>
+
+      <div class="grid-3">
+        <article class="card project-card reveal" data-cat="commerce">
+          <div class="project-top">
+            <span class="badge b-green">Есть опубликованная версия</span>
+            <small style="color:var(--gray);">Firebase Firestore</small>
+          </div>
+          <h3>1. Style KZ</h3>
+          <p>Веб-приложение для управления магазином одежды.</p>
+          <ul class="bullets">
+            <li>Управление товарами, категории, размеры, цвета</li>
+            <li>Учёт цен, остатков и продаж</li>
+            <li>Поиск и фильтрация</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="margin-top:12px; padding:9px 14px; font-size:0.86rem;">Style KZ — открыть проект</a>
+        </article>
+
+        <article class="card project-card reveal" data-cat="systems">
+          <div class="project-top">
+            <span class="badge b-blue">Web System</span>
+            <small style="color:var(--gray);">HTML, CSS, JS, LocalStorage</small>
+          </div>
+          <h3>2. DormHub</h3>
+          <p>Веб-система управления студенческим общежитием.</p>
+          <ul class="bullets">
+            <li>Панель управления, заявления студентов, комнаты</li>
+            <li>Информация о студентах, приёмка и заселение</li>
+            <li>Панель менеджера, настройки и роли пользователей</li>
+          </ul>
+        </article>
+
+        <article class="card project-card reveal" data-cat="systems">
+          <div class="project-top">
+            <span class="badge b-amber">WMS / CRM</span>
+            <small style="color:var(--gray);">Склад и логистика</small>
+          </div>
+          <h3>3. LogiCore</h3>
+          <p>Система управления складом и логистикой.</p>
+          <ul class="bullets">
+            <li>Складской учёт, логистика и доставка</li>
+            <li>Товары, инвентаризация, поставщики, заказы</li>
+            <li>Транспорт, водители, финансы, сотрудники, отчёты и роли</li>
+          </ul>
+        </article>
+
+        <article class="card project-card reveal" data-cat="commerce">
+          <div class="project-top">
+            <span class="badge b-green">Marketplace</span>
+            <small style="color:var(--gray);">HTML, CSS, JS, Python, Flask, БД</small>
+          </div>
+          <h3>4. ShopMaster</h3>
+          <p>Маркетплейс с функциональностью, вдохновлённой крупными торговыми платформами.</p>
+          <ul class="bullets">
+            <li>Marketplace, Bank, Logistics, Warehouse (WMS)</li>
+            <li>Delivery, Accounting (ERP), Customer management</li>
+          </ul>
+        </article>
+
+        <article class="card project-card reveal" data-cat="edu">
+          <div class="project-top">
+            <span class="badge b-blue">EdTech</span>
+            <small style="color:var(--gray);">HTML, CSS, JavaScript</small>
+          </div>
+          <h3>5. Korean Student Panel</h3>
+          <p>Персональная веб-панель для организации изучения корейского языка.</p>
+          <ul class="bullets">
+            <li>Расписание занятий, контроль уроков, прогресс</li>
+            <li>Напоминания, сохранение данных, удобный интерфейс</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Опыт и цели -->
+  <section class="surface" id="experience">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span>Experience &amp; Goals</span>
+        <h2>Опыт и цели</h2>
+        <p>Работа, университетская активность, языки и планы в Южной Корее</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card reveal">
+          <span class="badge b-amber" style="margin-bottom:10px;">Опыт работы · CU (~9 месяцев)</span>
+          <h3 style="margin-bottom:8px;">Розничная торговля, Казахстан</h3>
+          <ul class="bullets">
+            <li>Кассир — опыт работы с кассой и клиентами.</li>
+            <li>Старший продавец — около 1 месяца.</li>
+            <li>Ночные смены — около 3 месяцев.</li>
+            <li>Работа с покупателями, CRM-базой и Microsoft Office.</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <span class="badge b-green" style="margin-bottom:10px;">Общественная деятельность (~2 года)</span>
+          <h3 style="margin-bottom:8px;">Грамота «Лучший студент»</h3>
+          <ul class="bullets">
+            <li>Участие в студенческой жизни, опыт работы старостой.</li>
+            <li>КДМ, студенческое самоуправление, работа на ресепшене общежития.</li>
+            <li>Организация и взаимодействие со студентами, рекомендации MITU.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3 style="margin-bottom:14px;">Языки</h3>
+          <div class="lang-row">
+            <div class="lang-top"><span>Казахский</span><span>Свободно</span></div>
+            <div class="track"><i data-w="98%" style="background:var(--success);"></i></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><span>Русский</span><span>Общение и обучение</span></div>
+            <div class="track"><i data-w="88%" style="background:var(--primary);"></i></div>
+          </div>
+          
+          <div class="lang-row">
+            <div class="lang-top"><span>Корейский</span><span>Начальный → TOPIK 4–5</span></div>
+            <div class="track"><i data-w="25%" style="background:var(--danger);"></i></div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3 style="margin-bottom:10px;">Карьерные цели</h3>
+          <p style="color:var(--gray); font-size:0.94rem; margin-bottom:12px;">
+            Долгосрочная цель: получить степень магистра в Южной Корее (стипендия GKS), развиваться в IT и работать Software Engineer.
+          </p>
+          <ul class="bullets">
+            <li>Ориентиры: GPA → 3.6, IELTS → 6.5, TOPIK → 4–5.</li>
+            <li>Интересы: Software Engineering, Full-Stack, Backend, маркетплейсы, мобильные приложения и информационные системы.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Чек-лист и фото -->
+  <section>
+    <div class="container">
+      <div class="grid-2">
+        <div class="card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>Чек-лист портфолио</h3>
+            <span class="badge b-blue" id="checkRatio">0 / 10</span>
+          </div>
+          <div id="checklist">
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Профессиональная фотография</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Ссылки на GitHub и GitHub-проекты</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Ссылка на LinkedIn</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Подробное описание каждого проекта</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Скриншоты реально работающих проектов</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Точные технологии и твоя роль в каждом проекте</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Сертификаты по программированию</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Уровень английского языка</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Уровень владения каждой технологией</label>
+            <label class="check-row"><input type="checkbox" onchange="calcCheck()" /> Контактная почта</label>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3 style="margin-bottom:12px;">Фотографии</h3>
+          <div class="gallery">
+            <img src="WhatsApp Image 2026-12-18 at 12.30.33 (1).jpeg" alt="Фото 1" />
+            <img src="WhatsApp Image 2026-12-18 at 12.30.34 (1).jpeg" alt="Фото 2" />
+            <img src="WhatsApp Image 2026-12-18 at 12.30.34.jpeg" alt="Фото 3" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Контакты -->
+  <section id="contact" style="padding-top:16px;">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2 style="font-size:clamp(1.8rem, 3.2vw, 2.4rem); margin-bottom:10px;">Контакты</h2>
+        <p style="color:#dbeafe; max-width:580px; margin:0 auto 24px;">
+          Перед публикацией подставь свои актуальные ссылки на GitHub, LinkedIn и контактную почту.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="mailto:example@mail.com" class="btn btn-warning">✉️ Контактная почта</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-success">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 <strong>Жұман Мейіржан</strong> · MITU Software Engineering Portfolio
+  </footer>
+
+  <script>
+    const PHOTOS = [
+      "WhatsApp Image 2026-12-18 at 12.30.33 (1).jpeg",
+      "WhatsApp Image 2026-12-18 at 12.30.34 (1).jpeg",
+      "WhatsApp Image 2026-12-18 at 12.30.34.jpeg"
+    ];
+
+    function setPhoto(idx, btn) {
+      document.getElementById('heroImg').src = PHOTOS[idx];
+      document.querySelectorAll('.photo-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function filterProj(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+      });
+    }
+
+    function calcCheck() {
+      const inputs = document.querySelectorAll('#checklist input[type="checkbox"]');
+      const done = [...inputs].filter(i => i.checked).length;
+      document.getElementById('checkRatio').textContent = `${done} / ${inputs.length}`;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.querySelectorAll('.track > i').forEach(bar => bar.style.width = bar.dataset.w);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
+```
